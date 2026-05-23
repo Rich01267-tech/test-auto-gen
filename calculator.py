@@ -48,3 +48,19 @@ def validate_email(email: str) -> bool:
     if "." not in parts[1]:
         return False
     return True
+
+
+def calculate_tax(price: float, tax_rate: float) -> dict:
+    if price < 0:
+        raise ValueError("Price cannot be negative")
+    if tax_rate < 0 or tax_rate > 50:
+        raise ValueError("Tax rate must be between 0 and 50")
+    tax_amount = round(price * tax_rate / 100, 2)
+    total = round(price + tax_amount, 2)
+    return {"price": price, "tax_rate": tax_rate, "tax_amount": tax_amount, "total": total}
+
+
+def format_currency(amount: float, currency: str = "USD") -> str:
+    symbols = {"USD": "$", "EUR": "€", "GBP": "£"}
+    symbol = symbols.get(currency, currency)
+    return f"{symbol}{amount:,.2f}"
